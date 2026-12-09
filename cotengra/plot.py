@@ -1612,7 +1612,7 @@ def plot_tree_rubberband(
     r0 = info["node_size"]
 
     if isinstance(colormap, str):
-        cmap = mpl.cm.get_cmap(colormap)
+        cmap = mpl.colormaps.get_cmap(colormap)
     else:
         cmap = colormap
 
@@ -1620,6 +1620,7 @@ def plot_tree_rubberband(
 
     counts = collections.defaultdict(int)
     for i, (p, _, _) in enumerate(tree.traverse()):
+        p = tree.get_subgraph(p)
         pts = [pos[node] for node in p]
         for node in p:
             counts[node] += 1

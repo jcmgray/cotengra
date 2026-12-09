@@ -235,7 +235,20 @@ def test_slice_and_reconfigure(forested, parallel, requires):
     assert tree_gr.max_size() <= target_size
 
 
-def test_plot():
+@pytest.mark.parametrize(
+    "method",
+    [
+        "plot_flat",
+        "plot_ring",
+        "plot_tent",
+        "plot_span",
+        "plot_circuit",
+        "plot_rubberband",
+        "plot_contractions",
+        "plot_hypergraph",
+    ],
+)
+def test_plot(method):
     pytest.importorskip("matplotlib")
 
     import matplotlib
@@ -246,13 +259,10 @@ def test_plot():
         reg=5,
         seed=42,
         d_max=2,
-        optimize="greedy",
+        # span trees can also be embedded in the graph, for plot_span
+        optimize="greedy-span",
     )
-    tree.plot_flat()
-    tree.plot_ring()
-    tree.plot_tent()
-    tree.plot_circuit()
-    tree.plot_contractions()
+    getattr(tree, method)()
 
 
 def test_plot_alt():
